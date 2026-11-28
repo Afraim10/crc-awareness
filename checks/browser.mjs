@@ -139,15 +139,24 @@ try {
     await context.close();
     console.log(`${lang}: direction, 360px, desktop, keyboard, guide privacy, reduced motion, language switch and accessibility checks passed`);
   }
+  const failures = [];
+  const reader = await browser.newPage();
+  for (const url of links) {
+    try {
+      const resp = await fetch(url,{signal:AbortSignal.timeout(20000)});
+      console.log(`External reference: ${resp.status} ${url}`);
+      await resp.body?.cancel();
+      if (resp.ok) continue;
+    } catch (error) { console.warn(`${url}: ${error.cause?.message ?? error.message}`); }
+    try {
+      const visit = await reader.goto(url,{waitUntil:'domcontentloaded',timeout:30000});
+      console.log(`Browser navigation: ${visit?.status()} ${reader.url()} | ${await reader.title()}`);
+      if (!visit?.ok()) failures.push(url);
+    } catch (error) { failures.push(`${url}: ${error.message}`); }
+  }
+  if (failures.some(url => url.startsWith('https://www.fda.gov/'))) {
+    const index = await reader.goto('https://www.fda.gov/drugs/resources-information-approved-drugs/oncology-cancerhematologic-malignancies-approval-notifications',{waitUntil:'domcontentloaded'});
+    console.log(`FDA index (${index?.status()}):`,await reader.locator('main a[href]').evaluateAll(a => a.filter(el=>/colorectal|NTRK gene fusion/i.test(el.textContent)).map(el=>el.href)));
+  }
+  assert.deepEqual(failures,[],'Unverified external destinations');
 } finally { await browser.close(); }
-for (const url of links) {
-  const request = () => fetch(url,{signal:AbortSignal.timeout(20000)});
-  const resp = await request().catch(async error => {
-    if (!['EAI_AGAIN','ECONNRESET','UND_ERR_CONNECT_TIMEOUT'].includes(error.cause?.code) && error.name !== 'TimeoutError') throw error;
-    console.warn(`Retrying transient connection failure: ${url}`);
-    return request();
-  });
-  console.log(`External reference: ${resp.status} ${url}`);
-  await resp.body?.cancel();
-  assert.ok(resp.ok,`External URL not verified: ${url}`);
-}
