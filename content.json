@@ -1,0 +1,148 @@
+{
+  "disclaimer": {
+    "ar": "هذه المطوية للتوعية فقط ولا تُغني عن استشارة الطبيب...",
+    "en": "This brochure is for awareness only and is not a substitute for consulting a doctor..."
+  },
+  "sections": {
+    "cover": [
+      {"id":"cover-line","kind":"claim","ar":"ألم البطن وحده لا يحدّد السبب. إذا استمر الألم أو لاحظت دمًا في البراز، تحدث مع طبيب.","en":"Abdominal pain alone does not tell you its cause. If pain persists or you notice blood in your stool, speak with a doctor."}
+    ],
+    "cell-journey": [
+      {"id":"biology","kind":"claim","ar":"يبدأ معظم سرطان القولون والمستقيم بتغيّر في الخلايا التي تبطّن القولون أو المستقيم.","en":"Most colorectal cancers begin with a change in the cells lining the colon or rectum."},
+      {"id":"journey","kind":"claim","ar":"السليلة نموّ في بطانة الأمعاء. معظم السلائل لا تصبح سرطانًا، لكن إزالة بعض أنواعها قبل تحوّلها قد تمنع حدوث السرطان.","en":"A polyp is a growth in the bowel lining. Most polyps do not become cancer, but removing certain types before they turn cancerous can prevent cancer."},
+      {"id":"apc","kind":"claim","ar":"يساعد جين APC على ضبط نمو الخلايا. فقدان وظيفته قد يكون من التغيّرات المبكرة في أحد مسارات نشوء سرطان القولون والمستقيم، وليس خطوة يمر بها كل ورم.","en":"The APC gene helps keep cell growth in check. Loss of its function can be an early change in one pathway to colorectal cancer; not every tumour follows that pathway."},
+      {"id":"kras","kind":"claim","ar":"يعمل بروتين KRAS كمفتاح ينقل إشارات النمو ثم يتوقف. في بعض الأورام، تُبقيه طفرة منشِّطة في وضع التشغيل، فتستمر إشارة الانقسام.","en":"The KRAS protein acts like a switch that sends a growth signal and then turns off. In some tumours, an activating mutation keeps the switch on, so the cell keeps receiving the signal to divide."}
+    ],
+    "screening-guide": [
+      {"id":"fit","kind":"claim","ar":"أحد خيارات الفحص الأمريكية تحليل FIT سنويًا. تُجمع عينة البراز في المنزل للكشف عن دم غير ظاهر. النتيجة الإيجابية تحتاج إلى متابعة بمنظار القولون ولا تعني وحدها وجود سرطان.","en":"One US screening option is annual FIT. A stool sample collected at home is tested for hidden blood. A positive result needs follow-up colonoscopy; it is not itself a cancer diagnosis."},
+      {"id":"colonoscopy","kind":"claim","ar":"من الخيارات الأمريكية للفحص الدوري لمتوسطي الخطورة منظار القولون كل عشر سنوات بعد فحص طبيعي. يستطيع الطبيب رؤية بطانة القولون والمستقيم وإزالة سلائل أثناء الفحص. متابعة سليلة سابقة موضوع مختلف.","en":"One US routine screening option for adults at average risk is colonoscopy every ten years after a normal examination. The doctor can see the lining of the colon and rectum and remove polyps during the test. Follow-up of a previous polyp is a different situation."},
+      {"id":"screening-context","kind":"claim","ar":"توصي فرقة الخدمات الوقائية الأمريكية بالفحص من ٤٥ إلى ٧٥ سنة للبالغين متوسطي الخطورة الذين لا تظهر عليهم أعراض، وبقرار فردي من ٧٦ إلى ٨٥ سنة. هذه ليست قواعد أهلية مصرية. عند وجود أعراض، الهدف تقييم السبب لا انتظار موعد الفحص الدوري.","en":"The US Preventive Services Task Force recommends screening asymptomatic, average-risk adults aged 45 to 75, with an individual decision from 76 to 85. These are not Egyptian eligibility rules. When symptoms are present, the aim is to evaluate the cause, not to wait for routine screening."}
+    ],
+    "risk-guide": [
+      {"id":"food-risk","kind":"claim","ar":"ثبت أن تناول اللحوم المصنّعة يسبب سرطان القولون والمستقيم. أما اللحوم الحمراء فالدليل لدى البشر على ارتباطها بهذا السرطان أضعف. هذا وصف للدليل، وليس تقديرًا لخطر شخص بعينه.","en":"Eating processed meat causes colorectal cancer. For red meat, the human evidence linking it to colorectal cancer is weaker. This describes the evidence, not any one person’s risk."},
+      {"id":"activity-risk","kind":"claim","ar":"ترتبط قلة النشاط البدني وزيادة الوزن أو السمنة بارتفاع خطر الإصابة.","en":"Physical inactivity and being overweight or obese are associated with higher risk."},
+      {"id":"tobacco-risk","kind":"claim","ar":"يزيد تعاطي التبغ وشرب الكحول من خطر الإصابة بسرطان القولون والمستقيم.","en":"Tobacco use and alcohol consumption increase colorectal cancer risk."},
+      {"id":"age-risk","kind":"claim","ar":"يزداد الخطر مع التقدم في العمر، لكن سرطان القولون والمستقيم قد يصيب بالغين أصغر سنًا أيضًا.","en":"Risk rises with age, but younger adults can develop colorectal cancer too."},
+      {"id":"history-risk","kind":"claim","ar":"يزداد الخطر إذا أُصيب أحد الوالدين أو الإخوة أو الأبناء بسرطان القولون والمستقيم، أو إذا سبق للشخص أن أُصيب بسلائل غُدّية عالية الخطورة.","en":"Risk is higher if a parent, sibling or child has had colorectal cancer, or if a person previously had high-risk adenomatous polyps."},
+      {"id":"inherited-risk","kind":"claim","ar":"متلازمة لينش حالة وراثية ترفع الخطر. ومن عوامل الخطر أيضًا التهاب الأمعاء المزمن الذي يصيب القولون، مثل التهاب القولون التقرّحي؛ وهذا ليس القولون العصبي.","en":"Lynch syndrome is an inherited condition that increases risk. Long-standing inflammatory bowel disease affecting the colon, such as ulcerative colitis, is another risk factor; it is not the same as irritable bowel syndrome."},
+      {"id":"produce","kind":"claim","ar":"لوجبة أغنى بالألياف، اختر مثلًا العدس أو الحمص أو الحبوب الكاملة، مع تنويع الخضار والفاكهة. هذه نصيحة لغذاء صحي، لا وعد بمنع السرطان.","en":"For a meal with more fibre, try lentils, chickpeas or whole grains, alongside a variety of vegetables and fruit. This is healthy eating advice, not a promise of cancer prevention."},
+      {"id":"meat","kind":"claim","ar":"من وسائل تقليل الخطر تقليل اللحوم المصنّعة مثل السجق المعالَج والبسطرمة، والحد من اللحوم الحمراء.","en":"Ways to reduce risk include eating less processed meat, such as cured sausages and basturma, and limiting red meat."},
+      {"id":"movement","kind":"claim","ar":"النشاط البدني المنتظم والحفاظ على وزن صحي من وسائل تقليل الخطر.","en":"Regular physical activity and maintaining a healthy weight are ways to reduce risk."},
+      {"id":"smoking","kind":"claim","ar":"توصي منظمة الصحة العالمية بعدم تعاطي التبغ والحد من شرب الكحول للوقاية.","en":"WHO advises avoiding tobacco and limiting alcohol as prevention measures."}
+    ],
+    "symptoms": [
+      {"id":"sign-blood","kind":"claim","ar":"دم في البراز أو نزيف من المستقيم.","en":"Blood in the stool or bleeding from the rectum."},
+      {"id":"sign-bowel","kind":"claim","ar":"تغيّر مستمر في عادات الإخراج، مثل الإسهال أو الإمساك أو براز أرفع من المعتاد.","en":"A persistent change in bowel habits, such as diarrhoea, constipation or narrower stools than usual."},
+      {"id":"sign-pain","kind":"claim","ar":"تقلصات أو ألم أو انتفاخ في البطن لا يزول.","en":"Abdominal cramps, pain or bloating that does not go away."},
+      {"id":"sign-emptying","kind":"claim","ar":"إحساس بعد التبرّز بأن الأمعاء لم تفرغ بالكامل.","en":"A feeling that the bowel has not emptied completely after a bowel movement."},
+      {"id":"sign-weight","kind":"claim","ar":"فقدان الوزن من غير قصد أو الشعور بتعب مستمر.","en":"Unintentional weight loss or persistent fatigue."},
+      {"id":"sign-context","kind":"claim","ar":"قد تكون لهذه العلامات أسباب أخرى. لا يمكن تشخيص السرطان منها وحدها؛ إذا لاحظتها فتحدث مع طبيب لتحديد السبب.","en":"These signs can have other causes. They cannot diagnose cancer on their own; if you notice them, speak with a doctor to find the cause."}
+    ],
+    "myth-fact": [
+      {"id":"myth-symptoms","kind":"claim","ar":"«لو مفيش أعراض، يبقى أكيد مفيش مرض». هذه فكرة خاطئة.","en":"“If I have no symptoms, I definitely have no disease.” This is a misconception."},
+      {"id":"fact-symptoms","kind":"claim","ar":"قد لا يسبب سرطان القولون والمستقيم أعراضًا في البداية. الفحص الدوري يبحث عن المرض قبل ظهور الأعراض.","en":"Early colorectal cancer may cause no symptoms. Screening looks for disease before symptoms appear."},
+      {"id":"myth-scope","kind":"claim","ar":"«لو قلقان من المنظار، يبقى بلاش أي فحص». هذه فكرة خاطئة.","en":"“If I am worried about colonoscopy, I should skip all screening.” This is a misconception."},
+      {"id":"fact-scope","kind":"claim","ar":"توجد خيارات مثل تحليل البراز. وغالبًا ما يُستخدم مهدّئ أثناء المنظار، ويمكن إزالة بعض السلائل خلاله. ناقش ما يقلقك مع الطبيب.","en":"There are options such as stool tests. Sedation is commonly used for colonoscopy, and some polyps can be removed during it. Discuss any concerns with a doctor."}
+    ],
+    "treatment": [
+      {"id":"surgery","kind":"claim","ar":"قد يُستأصل سرطان صغير داخل سليلة بالمنظار في حالات مختارة. وقد تتطلب أورام أخرى جراحة لإزالة الجزء المصاب من الأمعاء والعُقَد اللمفاوية القريبة.","en":"In selected cases, a small cancer within a polyp can be removed endoscopically. Other tumours may need surgery to remove the affected bowel segment and nearby lymph nodes."},
+      {"id":"radiotherapy","kind":"claim","ar":"في بعض أورام المستقيم يُستخدم الإشعاع، أحيانًا مع العلاج الكيميائي، قبل الجراحة لتصغير الورم. هذا لا يعني أن الإشعاع يغني عن الجراحة لكل مريض.","en":"For some rectal cancers, radiation, sometimes with chemotherapy, is used before surgery to shrink the tumour. This does not mean radiation replaces surgery for everyone."},
+      {"id":"chemotherapy","kind":"claim","ar":"بعد الجراحة، قد يُستخدم العلاج الكيميائي في بعض الحالات لتقليل احتمال عودة السرطان، وليس لضمان عدم عودته.","en":"After surgery, chemotherapy may be used in some cases to reduce the chance of recurrence, not to guarantee that cancer will not return."},
+      {"id":"targeted","kind":"claim","ar":"تعمل الأدوية الموجّهة على أهداف محددة تساعد الورم على النمو أو الانتشار. وقد تُسبب آثارًا جانبية خطيرة؛ فهي لا تترك الخلايا السليمة دائمًا بلا ضرر.","en":"Targeted drugs act on specific targets that help a tumour grow or spread. They can cause serious side effects; healthy cells are not always spared."},
+      {"id":"immunotherapy","kind":"claim","ar":"يساعد العلاج المناعي جهاز المناعة على مهاجمة السرطان. وقد يفيد في بعض أورام القولون والمستقيم ذات السمات MSI-H أو dMMR. استجابة الورم للعلاج لا تعني بالضرورة الشفاء.","en":"Immunotherapy helps the immune system attack cancer. It may benefit some colorectal tumours with MSI-H or dMMR. A tumour response does not necessarily mean cure."},
+      {"id":"stage-1","kind":"claim","ar":"في المرحلة الأولى من سرطان القولون يكون السرطان داخل جدار القولون. الجراحة أحد العلاجات المعتادة.","en":"In stage I colon cancer, cancer is within the bowel wall. Surgery is a usual treatment."},
+      {"id":"stage-2","kind":"claim","ar":"في المرحلة الثانية من سرطان القولون يمتد الورم عبر الطبقة العضلية، وقد يصل إلى أنسجة مجاورة، دون إصابة العُقَد اللمفاوية القريبة. الجراحة علاج أساسي.","en":"In stage II colon cancer, the tumour extends through the muscle layer and may reach nearby tissues, without involving nearby lymph nodes. Surgery is a main treatment."},
+      {"id":"stage-3","kind":"claim","ar":"في المرحلة الثالثة من سرطان القولون توجد إصابة بالعُقَد اللمفاوية الإقليمية أو ترسّبات ورمية في الأنسجة القريبة. وقد يتبع الجراحة علاج كيميائي.","en":"Stage III colon cancer involves regional lymph nodes or tumour deposits in nearby tissue. Chemotherapy may follow surgery."},
+      {"id":"stage-4","kind":"claim","ar":"في المرحلة الرابعة انتشر سرطان القولون إلى مواضع بعيدة، مثل الكبد أو الرئة. يُستخدم العلاج الدوائي، وقد تُناقَش الجراحة أو المعالجة الموضعية لبعض النقائل في حالات مختارة.","en":"In stage IV, colon cancer has spread to distant sites, such as the liver or lungs. Drug treatment is used; surgery or local treatment for some metastases may be considered in selected cases."},
+      {"id":"fda-braf-combination","kind":"drug","ar":"في ٢٤ فبراير ٢٠٢٦ منحت FDA الأمريكية موافقة تقليدية لإنكورافينيب مع سيتوكسيماب وعلاج كيميائي قائم على فلورويوراسيل للبالغين المصابين بسرطان القولون والمستقيم النقيلي مع طفرة BRAF V600E يحددها اختبار معتمد لهذا الغرض من FDA.","en":"On 24 February 2026, the US FDA granted traditional approval to encorafenib with cetuximab and fluorouracil-based chemotherapy for adults with metastatic colorectal cancer with a BRAF V600E mutation detected by an FDA-authorized test."},
+      {"id":"fda-msi-combination","kind":"drug","ar":"في ٨ أبريل ٢٠٢٥ وافقت FDA الأمريكية على نيفولوماب مع إيبيليموماب للمصابين بسرطان القولون والمستقيم غير القابل للاستئصال أو النقيلي من نوع MSI-H أو dMMR، من عمر ١٢ سنة فأكثر.","en":"On 8 April 2025, the US FDA approved nivolumab with ipilimumab for patients aged 12 years or older with unresectable or metastatic MSI-H or dMMR colorectal cancer."},
+      {"id":"fda-g12c-combination","kind":"drug","ar":"في ١٦ يناير ٢٠٢٥ وافقت FDA الأمريكية على سوتوراسيب مع بانيتوموماب للبالغين المصابين بسرطان القولون والمستقيم النقيلي مع طفرة KRAS G12C باختبار توافق عليه FDA، بعد علاج كيميائي سابق قائم على فلوروبيريميدين وأوكساليبلاتين وإيرينوتيكان.","en":"On 16 January 2025, the US FDA approved sotorasib with panitumumab for adults with metastatic KRAS G12C-mutated colorectal cancer, as determined by an FDA-approved test, after prior fluoropyrimidine-, oxaliplatin- and irinotecan-based chemotherapy."}
+    ],
+    "gene-testing": [
+      {"id":"msi","kind":"claim","ar":"يعني dMMR وجود قصور في إصلاح أخطاء نسخ الحمض النووي. ويصف MSI-H درجة عالية من عدم الاستقرار في تتابعات قصيرة متكررة من الحمض النووي. تساعد هذه النتائج في تقييم دور العلاج المناعي في المرض النقيلي، ولا تُشخّص وحدها متلازمة لينش الوراثية.","en":"dMMR means deficient DNA mismatch repair. MSI-H describes high instability in short, repeated stretches of DNA. These findings help assess the role of immunotherapy in metastatic disease; they do not by themselves diagnose inherited Lynch syndrome."},
+      {"id":"ras","kind":"claim","ar":"في المرض النقيلي يفحص الفريق جيني KRAS وNRAS قبل اختيار بعض الأجسام المضادة التي تستهدف مستقبل عامل نمو البشرة (EGFR). يهم نوع الطفرة والعلاج المقصود، لا اسم الجين وحده.","en":"In metastatic disease, the team tests KRAS and NRAS before selecting certain antibodies against the epidermal growth factor receptor (EGFR). The specific variant and treatment matter, not just the gene name."},
+      {"id":"braf","kind":"claim","ar":"V600E طفرة محددة في جين BRAF. قد تتيح مناقشة توليفة علاج موجّه في المرض النقيلي؛ وليست كل تغيّرات BRAF هي V600E.","en":"V600E is a specific BRAF mutation. It may open a discussion about a targeted combination in metastatic disease; not every BRAF change is V600E."},
+      {"id":"her-two","kind":"claim","ar":"قد يبحث الفريق عن زيادة عدد نسخ جين HER2 أو زيادة البروتين. في بعض أورام القولون والمستقيم النقيليّة التي لا تحمل طفرات RAS، تساعد النتيجة في تقييم علاج يستهدف HER2.","en":"The team may look for extra copies of the HER2 gene or excess HER2 protein. In some metastatic colorectal tumours without RAS mutations, the result helps assess a HER2-targeted treatment."},
+      {"id":"kras-g","kind":"claim","ar":"G12C تغيّر محدد في KRAS. توجد توليفات دوائية دُرست لهذا التغيّر في ظروف معينة بعد علاج سابق، ولا ينطبق ذلك على كل طفرة KRAS.","en":"G12C is a specific KRAS change. Drug combinations have been studied for this change in defined settings after prior treatment; this does not apply to every KRAS mutation."},
+      {"id":"ntrk","kind":"claim","ar":"الاندماج الجيني يعني التحام جزء من جين بجزء من جين آخر. اندماجات NTRK نادرة في سرطان القولون والمستقيم، لكنها قد تُوجّه مناقشة علاج موجّه. وجود اسم NTRK في التقرير لا يكفي لإثبات وجود اندماج.","en":"A gene fusion joins part of one gene to part of another. NTRK fusions are rare in colorectal cancer but may guide discussion of targeted treatment. Seeing the name NTRK in a report is not enough to establish a fusion."}
+    ],
+    "statistics": [
+      {"id":"world-cases","kind":"statistic","ar":"نحو ١٫٩ مليون حالة جديدة في ٢٠٢٢","en":"About 1.9 million new cases in 2022"},
+      {"id":"world-rank","kind":"statistic","ar":"احتل سرطان القولون والمستقيم المرتبة الثالثة عالميًا بحسب عدد الحالات الجديدة في ٢٠٢٢.","en":"Colorectal cancer ranked third worldwide by number of new cases in 2022."}
+    ],
+    "egypt-statistics": [
+      {"id":"eg-cases","kind":"statistic","ar":"الحالات الجديدة: ٦٬٤١٩","en":"New cases: 6,419"},
+      {"id":"eg-inc-rank","kind":"statistic","ar":"الترتيب حسب عدد الحالات الجديدة: ٦","en":"Rank by number of new cases: 6"},
+      {"id":"eg-inc-share","kind":"statistic","ar":"النسبة من جميع حالات السرطان الجديدة: ٤٫٧٪","en":"Share of all new cancer cases: 4.7%"},
+      {"id":"eg-deaths","kind":"statistic","ar":"الوفيات: ٢٬٧٣٤","en":"Deaths: 2,734"},
+      {"id":"eg-mort-rank","kind":"statistic","ar":"الترتيب حسب عدد الوفيات: ٩","en":"Rank by number of deaths: 9"},
+      {"id":"eg-mort-share","kind":"statistic","ar":"النسبة من جميع وفيات السرطان: ٣٫٤٪","en":"Share of all cancer deaths: 3.4%"},
+      {"id":"eg-male-cases","kind":"statistic","ar":"الحالات الجديدة عند الذكور: ٣٬٢١٥","en":"New cases in males: 3,215"},
+      {"id":"eg-female-cases","kind":"statistic","ar":"الحالات الجديدة عند الإناث: ٣٬٢٠٤","en":"New cases in females: 3,204"},
+      {"id":"eg-male-rank","kind":"statistic","ar":"الترتيب حسب الحالات الجديدة عند الذكور: ٥","en":"Rank by new cases in males: 5"},
+      {"id":"eg-female-rank","kind":"statistic","ar":"الترتيب حسب الحالات الجديدة عند الإناث: ٤","en":"Rank by new cases in females: 4"},
+      {"id":"eg-male-share","kind":"statistic","ar":"النسبة من جميع حالات السرطان الجديدة عند الذكور: ٤٫٨٪","en":"Share of all new cancer cases in males: 4.8%"},
+      {"id":"eg-female-share","kind":"statistic","ar":"النسبة من جميع حالات السرطان الجديدة عند الإناث: ٤٫٦٪","en":"Share of all new cancer cases in females: 4.6%"},
+      {"id":"eg-inc-asr","kind":"statistic","ar":"معدل الإصابة المعياري عمريًا (العالم) لكل ١٠٠ ألف: ٦٫٤","en":"Age-standardized incidence rate (World) per 100,000: 6.4"},
+      {"id":"eg-mort-asr","kind":"statistic","ar":"معدل الوفيات المعياري عمريًا (العالم) لكل ١٠٠ ألف: ٢٫٨","en":"Age-standardized mortality rate (World) per 100,000: 2.8"},
+      {"id":"eg-male-asr","kind":"statistic","ar":"معدل الإصابة المعياري عمريًا (العالم) لكل ١٠٠ ألف ذكر: ٦٫٦","en":"Age-standardized incidence rate (World) per 100,000 males: 6.6"},
+      {"id":"eg-female-asr","kind":"statistic","ar":"معدل الإصابة المعياري عمريًا (العالم) لكل ١٠٠ ألف أنثى: ٦٫١","en":"Age-standardized incidence rate (World) per 100,000 females: 6.1"},
+      {"id":"eg-inc-risk","kind":"statistic","ar":"الخطر التراكمي للإصابة قبل سن ٧٥ سنة على مستوى السكان: ٠٫٧٠٪","en":"Population cumulative risk of developing colorectal cancer before age 75: 0.70%"},
+      {"id":"eg-mort-risk","kind":"statistic","ar":"الخطر التراكمي للوفاة بسرطان القولون والمستقيم قبل سن ٧٥ سنة على مستوى السكان: ٠٫٣١٪","en":"Population cumulative risk of dying from colorectal cancer before age 75: 0.31%"},
+      {"id":"eg-prevalence","kind":"statistic","ar":"عدد حالات الانتشار خلال خمس سنوات: ١٥٬٨١٩","en":"Five-year prevalent cases: 15,819"},
+      {"id":"eg-prev-prop","kind":"statistic","ar":"نسبة الانتشار خلال خمس سنوات لكل ١٠٠ ألف نسمة: ١٣٫٦","en":"Five-year prevalence proportion per 100,000 population: 13.6"},
+      {"id":"eg-inc-method","kind":"claim","ar":"لتقدير الإصابة، طُبّقت معدلات سجلات دون وطنية على سكان مصر في ٢٠٢٤.","en":"Incidence was estimated by applying subnational registry rates to Egypt’s 2024 population."},
+      {"id":"eg-mort-method","kind":"claim","ar":"لتقدير الوفيات، استُخدمت تقديرات الإصابة الوطنية ونِسَب وفيات إلى إصابات مبنية على نموذج يستخدم بيانات البقاء على قيد الحياة من السجلات.","en":"Mortality was estimated using national incidence estimates and model-based mortality-to-incidence ratios derived from registry survival data."},
+      {"id":"eg-standard","kind":"claim","ar":"استُخدم سكان العالم المعياريون لتوحيد المعدلات حسب العمر. معدل الإصابة المعياري ليس عدد الحالات الجديدة.","en":"Rates were age-standardized using the world standard population. The age-standardized incidence rate is not the number of new cases."},
+      {"id":"eg-prev-method","kind":"claim","ar":"قُدّر الانتشار باستخدام نِسَب الإصابة إلى الانتشار حسب الجنس وموقع السرطان والعمر من بلدان الشمال الأوروبي للفترة ٢٠١١–٢٠٢٠، مع ضبطها بنِسَب مؤشر التنمية البشرية.","en":"Prevalence was estimated using sex-, site- and age-specific incidence-to-prevalence ratios from Nordic countries for 2011–2020, scaled using Human Development Index ratios."}
+    ],
+    "hundred-million-health": [
+      {"id":"initiative","kind":"claim","ar":"تذكر مبادرة «١٠٠ مليون صحة» المصرية أن برنامج الكشف المبكر وعلاج الأورام، الذي أُطلق في يونيو ٢٠٢٣، يشمل أورام القولون. يبدأ المسار باستبيان، ويُوجَّه المشاركون إلى الفحوص المناسبة بحسب الإجابات. للاستفسار عن الخدمة المحلية راجع موقع المبادرة.","en":"Egypt’s 100 Million Health initiative says its early cancer detection and treatment programme, launched in June 2023, includes colon tumours. The pathway starts with a questionnaire; participants are referred for appropriate tests based on their answers. Consult the initiative website for local service information."}
+    ],
+    "references": [],
+    "team": [],
+    "videos": []
+  },
+  "claimSources": {
+    "cover-line":["nci-colon","who-crc"], "biology":["nci-screen"], "journey":["nci-screen"], "apc":["nci-genetics"], "kras":["nih-kras","nci-genetics"],
+    "fit":["uspstf","nci-screen"], "colonoscopy":["uspstf","nci-screen"], "screening-context":["uspstf","nci-colon"],
+    "food-risk":["who-meat"], "activity-risk":["who-crc"], "tobacco-risk":["who-crc"], "age-risk":["who-crc"], "history-risk":["nci-colon"], "inherited-risk":["nci-screen","niddk-ibs"],
+    "produce":["who-diet"], "meat":["who-crc","who-meat"], "movement":["who-crc"], "smoking":["who-crc"],
+    "sign-blood":["who-crc","nci-colon"], "sign-bowel":["who-crc"], "sign-pain":["who-crc"], "sign-emptying":["nci-colon"], "sign-weight":["who-crc"], "sign-context":["nci-colon"],
+    "myth-symptoms":["who-crc"], "fact-symptoms":["who-crc","nci-screen"], "myth-scope":["nci-screen"], "fact-scope":["nci-screen"],
+    "surgery":["nci-colon"], "radiotherapy":["who-crc","nci-rectum"], "chemotherapy":["nci-colon","who-crc"], "targeted":["nci-target"], "immunotherapy":["who-crc","fda-msi"],
+    "stage-1":["nci-colon"], "stage-2":["nci-colon"], "stage-3":["nci-colon"], "stage-4":["nci-colon","who-crc"],
+    "fda-braf-combination":["fda-braf"], "fda-msi-combination":["fda-msi"], "fda-g12c-combination":["fda-g12c"],
+    "msi":["nci-genetics","esmo"], "ras":["esmo"], "braf":["fda-braf"], "her-two":["esmo","fda-her"], "kras-g":["fda-g12c"], "ntrk":["esmo","fda-ntrk"], "initiative":["egypt-programme"],
+    "world-cases":["who-crc","iarc-world"], "world-rank":["iarc-world"],
+    "eg-cases":["gco"], "eg-inc-rank":["gco"], "eg-inc-share":["gco"],
+    "eg-deaths":["gco"], "eg-mort-rank":["gco"], "eg-mort-share":["gco"],
+    "eg-male-cases":["gco"], "eg-female-cases":["gco"], "eg-male-rank":["gco"],
+    "eg-female-rank":["gco"], "eg-male-share":["gco"], "eg-female-share":["gco"],
+    "eg-inc-asr":["gco"], "eg-mort-asr":["gco"], "eg-male-asr":["gco"], "eg-female-asr":["gco"],
+    "eg-inc-risk":["gco"], "eg-mort-risk":["gco"], "eg-prevalence":["gco"], "eg-prev-prop":["gco"],
+    "eg-inc-method":["gco"], "eg-mort-method":["gco"], "eg-standard":["gco"], "eg-prev-method":["gco"]
+  },
+  "sources": {
+    "gco":{"name":{"ar":"الوكالة الدولية لبحوث السرطان، المرصد العالمي للسرطان: مصر، تقديرات ٢٠٢٤، الإصدار ١٫٠ (سبتمبر ٢٠٢٦)، ص ١–٢","en":"IARC, Global Cancer Observatory: Egypt, 2024 estimates, v1.0 (September 2026), pp. 1–2"},"year":2024,"url":"https://gco.iarc.who.int/today"},
+    "who-crc":{"name":{"ar":"منظمة الصحة العالمية: سرطان القولون والمستقيم، ١٣ فبراير ٢٠٢٦ (الأرقام العالمية لعام ٢٠٢٢)","en":"WHO: Colorectal cancer, 13 February 2026 (global figures for 2022)"},"year":2026,"url":"https://www.who.int/news-room/fact-sheets/detail/colorectal-cancer"},
+    "who-meat":{"name":{"ar":"منظمة الصحة العالمية: تقييم الأدلة على اللحوم الحمراء والمصنّعة","en":"WHO: Carcinogenicity of the consumption of red meat and processed meat"},"year":2026,"url":"https://www.who.int/news-room/questions-and-answers/item/cancer-carcinogenicity-of-the-consumption-of-red-meat-and-processed-meat"},
+    "who-diet":{"name":{"ar":"منظمة الصحة العالمية: النظام الغذائي الصحي","en":"WHO: Healthy diet"},"year":2026,"url":"https://www.who.int/news-room/fact-sheets/detail/healthy-diet"},
+    "iarc-world":{"name":{"ar":"منظمة الصحة العالمية والوكالة الدولية لبحوث السرطان: نتائج ٢٠٢٢، ترتيب الإصابات الجديدة","en":"WHO and IARC: GLOBOCAN 2022 results, ranking by new cases"},"year":2024,"url":"https://www.who.int/news/item/01-02-2024-global-cancer-burden-growing--amidst-mounting-need-for-services"},
+    "niddk-ibs":{"name":{"ar":"المعهد الوطني الأمريكي للسكري وأمراض الهضم والكلى: تعريف متلازمة القولون العصبي","en":"NIH NIDDK: Definition and Facts for Irritable Bowel Syndrome"},"year":2017,"url":"https://www.niddk.nih.gov/health-information/digestive-diseases/irritable-bowel-syndrome/definition-facts"},
+    "nci-colon":{"name":{"ar":"المعهد الوطني الأمريكي للسرطان: علاج سرطان القولون، نسخة المرضى","en":"NCI PDQ: Colon Cancer Treatment, patient version"},"year":2025,"url":"https://www.cancer.gov/types/colorectal/patient/colon-treatment-pdq"},
+    "nci-rectum":{"name":{"ar":"المعهد الوطني الأمريكي للسرطان: علاج سرطان المستقيم، نسخة المرضى","en":"NCI PDQ: Rectal Cancer Treatment, patient version"},"year":2025,"url":"https://www.cancer.gov/types/colorectal/patient/rectal-treatment-pdq"},
+    "nci-genetics":{"name":{"ar":"المعهد الوطني الأمريكي للسرطان: وراثيات سرطان القولون والمستقيم","en":"NCI PDQ: Genetics of Colorectal Cancer"},"year":2025,"url":"https://www.cancer.gov/types/colorectal/hp/colorectal-genetics-pdq"},
+    "nih-kras":{"name":{"ar":"المكتبة الوطنية الأمريكية للطب: جين KRAS","en":"NIH MedlinePlus Genetics: KRAS gene"},"year":2017,"url":"https://medlineplus.gov/genetics/gene/kras/"},
+    "nci-screen":{"name":{"ar":"المعهد الوطني الأمريكي للسرطان: فحوص الكشف عن السرطان والسلائل","en":"NCI: Screening Tests to Detect Colorectal Cancer and Polyps"},"year":2024,"url":"https://www.cancer.gov/types/colorectal/screening-fact-sheet"},
+    "nci-target":{"name":{"ar":"المعهد الوطني الأمريكي للسرطان: العلاج الموجّه للسرطان","en":"NCI: Targeted Therapy to Treat Cancer"},"year":2022,"url":"https://www.cancer.gov/about-cancer/treatment/types/targeted-therapies"},
+    "esmo":{"name":{"ar":"إرشادات ESMO المكيّفة لآسيا: سرطان القولون والمستقيم النقيلي، جدول التوصيات الجزيئية","en":"Pan-Asian adapted ESMO guidelines: metastatic colorectal cancer, molecular recommendations"},"year":2023,"url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC10220270/"},
+    "fda-braf":{"name":{"ar":"FDA الأمريكية: الموافقة التقليدية على توليفة إنكورافينيب لطفرة BRAF V600E، ٢٤ فبراير","en":"US FDA: traditional approval of encorafenib combination for BRAF V600E mCRC, 24 February"},"year":2026,"url":"https://www.fda.gov/drugs/cancer-approvals/fda-grants-traditional-approval-encorafenib-metastatic-colorectal-cancer-braf-v600e-mutation"},
+    "fda-msi":{"name":{"ar":"FDA الأمريكية: نيفولوماب مع إيبيليموماب لسرطان القولون والمستقيم MSI-H أو dMMR، ٨ أبريل","en":"US FDA: nivolumab with ipilimumab for MSI-H or dMMR colorectal cancer, 8 April"},"year":2025,"url":"https://www.fda.gov/drugs/cancer-approvals/fda-approves-nivolumab-ipilimumab-unresectable-or-metastatic-msi-h-or-dmmr-colorectal-cancer"},
+    "fda-g12c":{"name":{"ar":"FDA الأمريكية: سوتوراسيب مع بانيتوموماب لطفرة KRAS G12C، ١٦ يناير","en":"US FDA: sotorasib with panitumumab for KRAS G12C-mutated colorectal cancer, 16 January"},"year":2025,"url":"https://www.fda.gov/drugs/cancer-approvals/fda-approves-sotorasib-panitumumab-kras-g12c-mutated-colorectal-cancer"},
+    "fda-her":{"name":{"ar":"FDA الأمريكية: الموافقة المعجّلة على توكاتينيب مع تراستوزوماب، ١٩ يناير","en":"US FDA: accelerated approval of tucatinib with trastuzumab for colorectal cancer, 19 January"},"year":2023,"url":"https://www.fda.gov/drugs/cancer-approvals/fda-grants-accelerated-approval-tucatinib-trastuzumab-colorectal-cancer"},
+    "fda-ntrk":{"name":{"ar":"FDA الأمريكية: الموافقة المعجّلة على ريبوتريكتينيب للأورام الصلبة ذات اندماج NTRK، ١٣ يونيو","en":"US FDA: accelerated approval of repotrectinib for NTRK fusion-positive solid tumours, 13 June"},"year":2024,"url":"https://www.fda.gov/drugs/cancer-approvals/fda-grants-accelerated-approval-repotrectinib-adult-and-pediatric-patients-ntrk-gene-fusion-positive"},
+    "egypt-programme":{"name":{"ar":"١٠٠ مليون صحة: مبادرة الكشف المبكر وعلاج الأورام السرطانية، سنة إطلاق المبادرة","en":"Egypt, 100 Million Health: Early Detection and Treatment of Cancer programme, launch year"},"year":2023,"url":"https://100millionseha.eg/tumors"},
+    "uspstf":{"name":{"ar":"فريق الخدمات الوقائية الأمريكي: توصية فحص سرطان القولون والمستقيم","en":"US Preventive Services Task Force: Colorectal Cancer Screening"},"year":2021,"url":"https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/colorectal-cancer-screening"}
+  }
+}

@@ -1,0 +1,15 @@
+# Keep editorial originals outside the project. Do not stage print artwork.
+*.pdf
+*.PDF
+*.png
+*.PNG
+*.jpg
+*.JPG
+*.jpeg
+*.JPEG
+private/
+dist/
+node_modules/
+audit-results/
+# Local editorial encoder reads the private original; release builds use the approved WebP.
+/scripts/team-photo.mjs

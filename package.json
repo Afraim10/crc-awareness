@@ -1,0 +1,10 @@
+{
+  "name": "crc-awareness",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/content.test.mjs test/site.test.mjs",
+    "check:content": "node scripts/check-content.mjs",
+    "build": "node scripts/build.mjs",
+    "preview:team": "node scripts/build.mjs --preview-team"
+  }
+}

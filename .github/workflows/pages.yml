@@ -1,0 +1,60 @@
+name: Verify static website
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the verified artifact after editorial and media review
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+      - run: npm run check:content
+      - name: Require team-photo clearance for publication
+        if: inputs.publish
+        run: node --input-type=module -e "import {media} from './site/page.mjs'; if (media.team.approved !== true) throw Error('Public photo consent and derivative review outstanding. Use verification-only mode.');"
+      - run: npm run build
+      - name: Install audit tools on runner only
+        run: npm install --no-save --package-lock=false playwright@1.56.1 axe-core@4.10.3 lighthouse@12.8.2
+      - run: npx playwright install --with-deps chromium
+      - name: Serve only dist under the Pages project path
+        run: node checks/serve.mjs > "$RUNNER_TEMP/crc-server.log" 2>&1 &
+      - run: node checks/browser.mjs
+      - name: Lighthouse mobile in both languages
+        shell: bash
+        run: |
+          for page in index en; do
+            npx --no-install lighthouse "http://127.0.0.1:4173/crc-awareness/$page.html" --only-categories=performance --output=json --output-path="audit-results/$page.json" --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage"
+            node -e "const s=require('./audit-results/$page.json').categories.performance.score*100; console.log('$page Lighthouse mobile:',s); if(s<90)process.exit(1)"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: website-audit
+          path: audit-results/
+          if-no-files-found: ignore
+      - uses: actions/upload-pages-artifact@v3
+        if: inputs.publish && github.ref == 'refs/heads/main'
+        with:
+          path: dist
+  publish:
+    if: inputs.publish && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.release.outputs.page_url }}
+    steps:
+      - id: release
+        uses: actions/deploy-pages@v4
