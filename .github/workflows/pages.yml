@@ -11,6 +11,9 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      statuses: read
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -27,6 +30,12 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Serve only dist under the Pages project path
         run: node checks/serve.mjs > "$RUNNER_TEMP/crc-server.log" 2>&1 &
+      - name: Check reader-network evidence for hosts that reject hosted runners
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/status" | jq -r --arg owner "$GITHUB_REPOSITORY_OWNER" --arg sha "$GITHUB_SHA" '
+            select(.sha == $sha) | .statuses[] | select(.context == "references/reader-network" and .state == "success" and .creator.login == $owner and (.created_at | fromdateiso8601) > (now - 86400)) | "REGIONAL_LINK_PROOF=" + $sha' >> "$GITHUB_ENV"
       - run: node checks/browser.mjs
       - name: Lighthouse mobile in both languages
         shell: bash
