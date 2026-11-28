@@ -1,0 +1,41 @@
+// Original schematic plates. Coordinates stay fixed in both reading directions.
+const bowel = 'M157 230C148 208 145 177 150 147S158 107 181 115C208 125 234 144 262 133S298 101 314 111S326 156 322 185S327 221 302 237S256 222 242 244S250 272 244 290';
+const folds = [[153,213,-8],[150,195,-5],[149,176,0],[150,157,5],[153,139,14],[162,119,47],[184,116,110],[203,124,115],[222,132,106],[243,136,88],[263,132,68],[282,120,60],[300,111,77],[318,119,157],[323,139,175],[324,159,182],[322,179,181],[322,199,179],[317,219,208],[304,233,239],[284,236,279],[264,233,267],[247,239,225]];
+const anatomy = `<g id="drawing-colon" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M172 36C175 68 164 78 144 91C125 104 114 114 115 135C117 173 134 190 126 221C119 252 131 276 148 300M305 36C303 66 315 81 336 94C359 109 366 120 364 139C360 174 347 194 353 221C362 255 351 280 336 300" stroke="#6793aa" stroke-opacity=".58" stroke-width="1.3"/>
+  <path d="M130 109Q176 112 202 142M347 111Q311 113 281 140M131 236Q161 242 183 278M350 235Q320 245 297 277" stroke="#547990" stroke-opacity=".55"/>
+  <path d="M159 229q8 14 -2 21t-2 11" stroke="#e9a3a0" stroke-width="5"/>
+  <path d="${bowel}" stroke="#0d1b2e" stroke-width="32" transform="translate(2 3)"/><path d="${bowel}" stroke="url(#colon-ink)" stroke-width="29"/>
+  ${folds.map(([x,y,r])=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-12 -5C-17 4-9 11 1 10C9 10 14 5 13 -1C11 -6 -4 -2 -12 -5Z" fill="url(#fold-tone)"/><path d="M-12 2Q-8 8 0 8" stroke="#9b5969" stroke-width="1.4"/><path d="M-12 -2Q-10 2-7 3" stroke="#ffe1bc" stroke-width="1.4"/></g>`).join('')}
+  <path d="M246 284q-4 10-2 15" stroke="#eea59a" stroke-width="12"/>
+  <path d="M193 159q39 -14 89 2q17 9-2 17q-20 5-67 -2q-25-2-23 9q2 10 39 9t52 6q10 10-19 13q-41 4 -60 -2" stroke="#92aebc" stroke-opacity=".34" stroke-width="11"/>
+  <path d="M193 159q39 -14 89 2q17 9-2 17q-20 5-67 -2q-25-2-23 9q2 10 39 9t52 6q10 10-19 13q-41 4 -60 -2" stroke="#bfd4d6" stroke-opacity=".32" stroke-width="1.4"/>
+  </g>`;
+
+const cells = `<g clip-path="url(#lens-circle)"><circle cx="240" cy="167" r="133" fill="url(#cell-field)"/>${[[174,109,1.15,-25],[282,112,1.05,14],[214,198,1.25,12],[330,208,1.1,-24],[117,197,.9,27],[252,288,.85,-17],[207,26,.85,19]].map(([x,y,s,r])=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><ellipse rx="50" ry="38" fill="#426273" stroke="#699590"/>${Array.from({length:16},(_,i)=>{const a=i*Math.PI/8;return `<g transform="translate(${(37*Math.cos(a)).toFixed(1)} ${(25*Math.sin(a)).toFixed(1)}) rotate(${i*22.5})"><ellipse rx="13" ry="7.5" fill="url(#cell-body)" stroke="#385c68" stroke-width=".9"/><ellipse cx="4" rx="4.2" ry="2.8" fill="#5e456d"/></g>`}).join('')}<ellipse rx="23" ry="13" fill="#142b41"/></g>`).join('')}</g>`;
+
+// A fold of the brochure's DNA ribbon; decorative, not a gene sequence or locus.
+const strand = 'M7 31q21 -44 42 0t42 0t42 0t42 0t42 0t42 0t42 0';
+export const helix = `<svg class="helix" viewBox="0 0 310 62" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round"><g stroke="#9dbbfa" stroke-width="2">${Array.from({length:35},(_,i)=>{const x=(i+.5)*8.4, u=(x%42)/42, h=88*u*(1-u);return `<path d="M${(7+x).toFixed(1)} ${(31-h).toFixed(1)}v${(2*h).toFixed(1)}"/>`;}).join('')}</g><path d="${strand}" stroke="#ffbfab" stroke-width="5"/><path d="${strand}" transform="translate(0 62) scale(1 -1)" stroke="#86abff" stroke-width="5"/><path class="ink-glint" d="${strand}" pathLength="100" stroke="#fff0df" stroke-width="3" stroke-dasharray="8 100"/></svg>`;
+
+export function specimen(t) {
+  return `<fieldset class="specimen"><legend class="sr-only">${t('اختَر الرسم التوضيحي','Choose an illustration')}</legend>
+    <input class="sr-only" type="radio" name="lens" id="lens-anatomy" checked><input class="sr-only" type="radio" name="lens" id="lens-cell"><input class="sr-only" type="checkbox" id="plate-pause"><input class="sr-only" type="checkbox" id="plate-zoom">
+    <div class="plate-head"><span>${t('الأطلس البصري','Visual atlas')}</span><div class="plate-switch"><label for="lens-anatomy">${t('التشريح','Anatomy')}</label><label for="lens-cell">${t('الخلايا','Cells')}</label></div></div>
+    <label class="light-control" for="plate-pause">${t('إيقاف الضوء المتحرك','Pause moving light')}</label><svg class="cover-art" direction="ltr" viewBox="0 0 480 330" aria-hidden="true" focusable="false"><defs>
+    <linearGradient id="illumination"><stop stop-color="#b6dbff" stop-opacity="0"/><stop offset=".67" stop-color="#bbdfff" stop-opacity=".14"/><stop offset="1" stop-color="#def2ff" stop-opacity="0"/></linearGradient>
+    <radialGradient id="lens-glass" cx="42%" cy="37%" r="70%"><stop stop-color="#31558e"/><stop offset=".67" stop-color="#193e74"/><stop offset=".94" stop-color="#102952"/><stop offset="1" stop-color="#4175a4"/></radialGradient>
+    <linearGradient id="colon-ink" x2=".8" y2="1"><stop stop-color="#ffc69f"/><stop offset=".32" stop-color="#ed977f"/><stop offset=".72" stop-color="#ca7481"/><stop offset="1" stop-color="#db9196"/></linearGradient>
+    <linearGradient id="fold-tone" x2=".9" y2="1"><stop stop-color="#ffcfac"/><stop offset=".42" stop-color="#efab99"/><stop offset="1" stop-color="#b97180"/></linearGradient>
+    <radialGradient id="cell-field"><stop stop-color="#596b87"/><stop offset="1" stop-color="#23334e"/></radialGradient><linearGradient id="cell-body" x2="1" y2="1"><stop stop-color="#edd0c0"/><stop offset=".5" stop-color="#c998a7"/><stop offset="1" stop-color="#996f92"/></linearGradient>
+    <pattern id="plate-grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#cfddff" stroke-opacity=".15"/></pattern><clipPath id="lens-circle"><circle cx="240" cy="167" r="132"/></clipPath><clipPath id="loupe-window"><circle cx="392" cy="199" r="48"/></clipPath>
+    ${anatomy}<g id="drawing-lining">${cells}</g></defs>
+    <g class="focus-dial" fill="none"><circle cx="240" cy="167" r="147" stroke="#b6cbfb" stroke-opacity=".72" stroke-dasharray="1 5"/><circle cx="240" cy="167" r="147" stroke="#ffbba6" stroke-width="3" pathLength="100" stroke-dasharray="9 41" stroke-linecap="round"/></g><circle cx="240" cy="167" r="138" fill="url(#lens-glass)" stroke="#91b8ea"/><circle cx="240" cy="167" r="132" fill="url(#plate-grid)" stroke="#81a3d6" stroke-opacity=".55"/>
+    <path d="M240 10v15m0 282v15M84 167h19m274 0h19M18 33v-9h10m424 0h10v9M18 296v9h10m424 0h10v-9" fill="none" stroke="#84acb5" stroke-opacity=".85"/>
+    <g class="anatomy-art"><use href="#drawing-colon"/><path d="M156 145L116 127H62M247 274l40 13h78" fill="none" stroke="#f4cfbe" stroke-width="1.5"/><g fill="#ffe3c4" stroke="#282342" stroke-width="2"><circle cx="156" cy="145" r="4"/><circle cx="247" cy="274" r="4"/></g><g class="plate-labels" fill="#fff" text-anchor="middle" font-size="18" font-weight="700"><text x="72" y="117">${t('القولون','Colon')}</text><text x="355" y="276">${t('المستقيم','Rectum')}</text></g></g><g class="cell-art"><use href="#drawing-lining"/></g>
+    <g clip-path="url(#lens-circle)"><path class="slide-light" d="M-18 22h70l-62 294h-70Z" fill="url(#illumination)"/></g>
+    <g class="loupe"><g class="anatomy-art" fill="none" stroke="#ffd0ba" stroke-width="1.6"><circle cx="323" cy="162" r="24"/><path d="M345 171l10 7"/></g><g class="cell-art" fill="none" stroke="#ffd0ba" stroke-width="1.6"><circle cx="322" cy="207" r="24"/><path d="M346 206l7 -1"/></g><circle cx="392" cy="199" r="51" fill="#0c2853" stroke="#ffbfab" stroke-width="2.5"/><g clip-path="url(#loupe-window)"><g class="anatomy-art"><use href="#drawing-colon" transform="translate(392 199) scale(2) translate(-323 -162)"/></g><g class="cell-art"><use href="#drawing-lining" transform="translate(392 199) scale(2) translate(-322 -207)"/></g></g></g></svg>
+    <div class="plate-foot"><div class="plate-caption anatomy-caption"><span>${t('رسم توضيحي · القولون والمستقيم','Schematic · Colon and rectum')}</span><a href="#biology">${t('اقرأ الفصل','Read chapter')}</a></div>
+    <div class="plate-caption cell-caption"><span>${t('رسم توضيحي · بطانة الأمعاء','Schematic · Bowel lining')}</span><a href="#genes">${t('داخل الخلية','Inside the cell')}</a></div><label for="plate-zoom">${t('كبّر التفاصيل','Magnify detail')}</label></div>
+  </fieldset>`;
+}

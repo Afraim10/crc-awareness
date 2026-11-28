@@ -1,6 +1,7 @@
 import { readFile, writeFile, readdir, mkdir } from 'node:fs/promises';
 import { prepareContent } from './content.mjs';
 import { renderPage, media } from '../site/page.mjs';
+import { createHash } from 'node:crypto';
 
 const root = new URL('../', import.meta.url);
 const files = new Map();
@@ -38,22 +39,49 @@ if (!process.argv.includes('--offline')) {
   files.set('Cairo-OFL.txt', license);
 }
 
-for (const asset of [media.team, ...media.videos].filter(a => a?.approved === true)) {
-  const photo = asset === media.team;
-  if (!(photo ? /^[a-z][a-z-]*\.webp$/ : /^[a-z][a-z-]*\.(?:mp4|webm)$/).test(asset.file)) throw Error('Invalid cleared media filename.');
-  const bytes = await readFile(new URL(`site/${asset.file}`, root));
-  if (photo && (bytes.toString('ascii', 8, 12) !== 'WEBP' || bytes.includes('EXIF') || bytes.includes('XMP '))) throw Error('Invalid photo or identifying metadata.');
-  files.set(asset.file, bytes);
+// Pin the flattened, visually inspected exports. A renamed private thumbnail must not ship.
+const printHashes = {
+  'fold-outer.webp':'75b8f5555b939f913ec4c5fbd4ff24c58f7e5c7fb0e1c98b3da33aa699d7549d',
+  'fold-inner.webp':'04074644822d4e1a9579631bce6fa6a8c6322f9bbc1a4631706570a8ede1257f',
+};
+for (const name of [...Object.keys(printHashes), ...(media.team.approved ? [media.team.file] : [])]) {
+  if (!/^[a-z][a-z-]*\.webp$/.test(name)) throw Error('Invalid cleared image filename.');
+  const bytes = await readFile(new URL(`site/${name}`, root));
+  if (bytes.toString('ascii', 8, 12) !== 'WEBP' || bytes.includes('EXIF') || bytes.includes('XMP ')) throw Error('Invalid image or identifying metadata.');
+  if (printHashes[name] && createHash('sha256').update(bytes).digest('hex') !== printHashes[name]) throw Error(`Unreviewed brochure derivative: ${name}`);
+  files.set(name, bytes);
+}
+
+// The original artwork contains student IDs. It belongs only in the external,
+// loopback review edition; full-resolution PNGs load only on explicit request.
+const originals = new Set();
+if (previewTeam) {
+  const { chromium } = await import('playwright');
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage();
+    for (const [side, index] of [['front',3],['back',4]]) {
+      const original = await readFile(new URL(`../Colorectal cnacer brochure/Brochure_mockup${index}.png`,root));
+      const thumbnail = await page.evaluate(async src=>{
+        const image = new Image(); image.src=src; await image.decode();
+        const c=document.createElement('canvas'); c.width=1120; c.height=Math.round(c.width*image.height/image.width);
+        c.getContext('2d').drawImage(image,0,0,c.width,c.height);
+        return c.toDataURL('image/webp',.85).split(',')[1];
+      },`data:image/png;base64,${original.toString('base64')}`);
+      files.set(`brochure-${side}.webp`,Buffer.from(thumbnail,'base64'));
+      const name=`brochure-${side}.png`; originals.add(name); files.set(name,original);
+    }
+  } finally { await browser.close(); }
 }
 
 for (const name of ['style.css', 'brochure.js']) files.set(name, await readFile(new URL(`site/${name}`, root)));
-for (const [lang, name] of [['ar','index.html'], ['en','en.html']]) files.set(name, renderPage(lang, data, fontCSS));
+for (const [lang, name] of [['ar','index.html'], ['en','en.html']]) files.set(name, renderPage(lang, data, fontCSS, previewTeam));
 await mkdir(out, { recursive: true });
 // Refuse stale files rather than deleting or publishing someone else's assets.
 for (const name of await readdir(out)) if (!files.has(name)) throw Error(`Unexpected file in output: ${name}. Build into a clean output directory.`);
 for (const [name, bytes] of files) await writeFile(new URL(name, out), bytes);
 for (const page of ['index.html','en.html']) {
-  const bytes = [...files].filter(([name]) => (!name.endsWith('.html') || name === page) && !/\.(?:txt|mp4|webm)$/i.test(name)).reduce((sum,[,body])=>sum+Buffer.byteLength(body),0);
+  const bytes = [...files].filter(([name]) => (!name.endsWith('.html') || name === page) && !name.endsWith('.txt') && !originals.has(name)).reduce((sum,[,body])=>sum+Buffer.byteLength(body),0);
   console.log(`${page}: ${bytes} uncompressed asset bytes before videos (upper bound, not a measured transfer)`);
   if (bytes >= 1500000) throw Error('Pre-video byte budget exceeded.');
 }

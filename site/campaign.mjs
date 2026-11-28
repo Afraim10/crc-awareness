@@ -1,0 +1,39 @@
+// Questions are knowledge checks, never symptom intake. Each explanation comes
+// from the validated publication projection rather than a second medical text.
+const questions = [
+  ['biology','biology',1,['أين يبدأ معظم سرطان القولون والمستقيم؟','Where do most colorectal cancers begin?'],[['في عضلات البطن','In the abdominal muscles'],['في الخلايا المبطّنة للقولون أو المستقيم','In the cells lining the colon or rectum'],['في العُقَد اللمفاوية','In the lymph nodes'],['في بطانة المعدة','In the stomach lining']]],
+  ['journey','biology',2,['ما السليلة؟','What is a polyp?'],[['تحليل للبراز','A stool test'],['نوع من العلاج','A type of treatment'],['نموّ في بطانة الأمعاء','A growth in the bowel lining'],['اسم لجين','The name of a gene']]],
+  ['activity-risk','risks',0,['أيّ عامل من هذه العوامل يمكن تغييره؟','Which of these factors can a person change?'],[['مستوى النشاط البدني','Physical activity level'],['العمر','Age'],['التاريخ العائلي','Family history'],['الجينات الموروثة','Inherited genes']]],
+  ['fact-symptoms','myths',3,['ما الغرض من الفحص الدوري قبل ظهور الأعراض؟','What is the purpose of screening before symptoms appear?'],[['تحديد نوع الدواء','To choose a drug'],['تقدير وزن الجسم','To estimate body weight'],['تحديد فصيلة الدم','To find a blood group'],['البحث عن المرض مبكرًا','To look for disease early']]],
+  ['fit','screening',1,['عن ماذا يبحث تحليل FIT في عينة البراز؟','What does FIT look for in a stool sample?'],[['حجم السليلة','The size of a polyp'],['دم غير ظاهر','Hidden blood'],['تغيّر في جين KRAS','A KRAS change'],['كمية الألياف في الطعام','The amount of fibre in food']]],
+  ['sign-context','signs',2,['ما الذي يمكن استنتاجه من العلامات المذكورة في المطوية وحدها؟','What can the signs listed in the brochure tell us on their own?'],[['مرحلة المرض','The stage of disease'],['العلاج المناسب','Which treatment to use'],['لا تحدد السبب؛ يلزم تقييم طبي','They do not identify the cause; medical assessment is needed'],['نتيجة فحص الجينات','The result of a genetic test']]],
+  ['produce','prevention',0,['أيّ اختيار يضيف أليافًا إلى الوجبة؟','Which choice adds fibre to a meal?'],[['العدس والحبوب الكاملة','Lentils and whole grains'],['الزبدة','Butter'],['البيض','Eggs'],['الجبن','Cheese']]],
+  ['apc','genes',3,['ما الدور الذي تصفه المطوية لجين APC؟','Which role does the brochure describe for APC?'],[['قياس الدم في البراز','Measuring blood in stool'],['تحديد مرحلة الورم','Assigning a tumour stage'],['تحديد موعد الفحص','Setting a screening date'],['المساعدة على ضبط نمو الخلايا','Helping keep cell growth in check']]],
+  ['world-rank','statistics',1,['على أيّ أساس احتل سرطان القولون والمستقيم المرتبة الثالثة عالميًا في ٢٠٢٢؟','What placed colorectal cancer third worldwide in 2022?'],[['عدد فحوص المنظار','Number of colonoscopies'],['عدد الحالات الجديدة','Number of new cases'],['عدد الأدوية المتاحة','Number of available medicines'],['معدل البقاء لخمس سنوات','Five-year survival rate']]],
+  ['initiative','initiative',2,['بماذا يبدأ مسار مبادرة الكشف المبكر عن الأورام في مصر وفقًا للدليل؟','According to the guide, how does Egypt’s early cancer detection pathway begin?'],[['بفحص جيني للجميع','Genetic testing for everyone'],['بالجراحة','Surgery'],['باستبيان','A questionnaire'],['بجلسة علاج إشعاعي','A radiation treatment session']]],
+];
+
+export function quizBody(byId, t, locale, entry, esc) {
+  const available = questions.filter(([id])=>byId.has(id));
+  if (!available.length) return '';
+  const num = n=>n.toLocaleString(locale);
+  return `<div class="quiz" data-quiz data-yes="${t('إجابة صحيحة','Correct')}" data-no="${t('ليس تمامًا','Not quite')}"><p>${t('جرّب ما تتذكره من المطوية. النتيجة تقيس المعرفة فقط، ولا تُحفظ إجاباتك.','See what you remember from the brochure. This is a knowledge quiz, not a health assessment. Your answers are not saved.')}</p><noscript><p>${t('اختر إجابة ثم قارنها بالشرح أسفل السؤال.','Choose an answer, then compare it with the explanation below each question.')}</p></noscript>
+  <progress hidden max="${available.length}" value="0" aria-label="${t('تقدّم الاختبار','Quiz progress')}"></progress>
+  ${available.map(([id,chapter,right,prompt,choices],i)=>`<fieldset data-question="${id}"><legend tabindex="-1"><small>${t('السؤال','Question')} ${num(i+1)} ${t('من','of')} ${num(available.length)}</small>${esc(t(...prompt))}</legend><div class="quiz-options">${choices.map((pair,j)=>`<button type="button" data-option disabled${j===right?' data-right':''}><b aria-hidden="true">${t('أبجد','ABCD')[j]}</b>${esc(t(...pair))}</button>`).join('')}</div><div class="quiz-feedback" tabindex="-1"><strong><span data-verdict></span>${t('الإجابة: ','Answer: ')}${esc(t(...choices[right]))}</strong>${entry(byId.get(id))}<a href="#${chapter}">${t('اقرأ الفصل المرتبط','Read the related chapter')}</a></div></fieldset>`).join('')}
+  <div class="quiz-finish" tabindex="-1" hidden><h3>${t('نتيجتك','Your score')}</h3><strong data-score></strong><p data-percent></p><p>${t('تقدر ترجع لأي فصل أو تعيد المحاولة.','Revisit any chapter or try the quiz again.')}</p></div><div class="actions" data-quiz-actions hidden><button type="button" data-next data-continue="${t('السؤال التالي','Next question')}" data-results="${t('اعرض النتيجة','See results')}" hidden></button><button type="button" data-retry hidden>${t('أعد المحاولة','Try again')}</button></div></div>`;
+}
+
+export function printView(front,t) {
+  const alt = front ? t('واجهة المطوية الزرقاء بثلاث طيّات على طاولة خشبية.','Front of the blue three-panel brochure on a wooden table.') : t('الوجه الخلفي للمطوية برسوم للخلايا وعلامات المرض والوقاية.','Reverse of the brochure with illustrations of cells, symptoms and prevention.');
+  const side=front?'front':'back';
+  return `<figure class="print-view print-${side}"><a data-print href="brochure-${side}.png"><img src="brochure-${side}.webp" width="1120" height="840" ${front?'fetchpriority="high"':'loading="lazy"'} decoding="async" alt="${alt}"><span>${front?t('اعرض واجهة المطوية','View brochure front'):t('اعرض ظهر المطوية','View brochure reverse')}</span></a></figure>`;
+}
+
+export function filmList(t) {
+  const videos = [
+    ['2cexFOCrGVU','Mayo Clinic',2014,t('ما هو سرطان القولون والمستقيم؟','What is Colorectal Cancer?'),t('بالإنجليزية · شرح للتشريح ومراحل المرض من جرّاحة قولون ومستقيم.','English · A colorectal surgeon introduces bowel anatomy and cancer staging.')],
+    ['VJTLLoL5iAM','Angham',2021,t('أنا قدّها','Ana Addaha'),t('بالعربية · أغنية أنغام لمبادرة دعم صحة المرأة ضمن حملة ١٠٠ مليون صحة؛ مادة توعوية ثقافية وليست شرحًا للسرطان.','Arabic · Angham’s song for the women’s health initiative within 100 Million Health. Campaign music, not a clinical explainer.')],
+    ['gLNoM8NsYDg','100 Million Seha',2018,t('المرحلة الأولى من حملة ١٠٠ مليون صحة','The first phase of 100 Million Health'),t('بالعربية · إعلان أرشيفي عن فحص فيروس سي والأمراض غير السارية. الموعد المذكور تاريخي وليس موعد فحص الأورام الحالي.','Arabic · An archive announcement about hepatitis C and noncommunicable-disease screening. Its deadline is historical, not a current cancer-screening date.')],
+  ];
+  return `<p>${t('الفيديو الأول يشرح المرض، والفيديوهان الآخران من أرشيف الحملة المصرية. يُحمَّل مشغّل يوتيوب عند اختياره فقط.','Start with the colorectal cancer explainer. The other films document Egypt’s campaign. Each YouTube player loads only when you choose it.')}</p><ol class="film-list">${videos.map(([id,channel,year,title,desc])=>`<li><small><bdi>${channel}</bdi> · ${year}</small><h3>${title}</h3><p>${desc}</p><button class="film-screen" type="button" data-play="${id}" aria-label="${t('حمّل الفيديو','Load video')}: ${title}" hidden><i aria-hidden="true"></i>${t('حمّل مشغّل يوتيوب','Load YouTube player')}</button><a href="https://www.youtube.com/watch?v=${id}" rel="external noreferrer">${t('شاهد على يوتيوب','Watch on YouTube')}<span class="sr-only">: ${title}</span></a></li>`).join('')}</ol>`;
+}
