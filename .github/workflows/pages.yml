@@ -34,8 +34,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/status" | jq -r --arg owner "$GITHUB_REPOSITORY_OWNER" --arg sha "$GITHUB_SHA" '
-            select(.sha == $sha) | .statuses[] | select(.context == "references/reader-network" and .state == "success" and .creator.login == $owner and (.created_at | fromdateiso8601) > (now - 86400)) | "REGIONAL_LINK_PROOF=" + $sha' >> "$GITHUB_ENV"
+          gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/statuses" | jq -r --arg owner "$GITHUB_REPOSITORY_OWNER" --arg sha "$GITHUB_SHA" '
+            map(select(.context == "references/reader-network" and .creator.login == $owner)) | first | select(.state == "success" and (.created_at | fromdateiso8601) > (now - 86400)) | "REGIONAL_LINK_PROOF=" + $sha' >> "$GITHUB_ENV"
       - run: node checks/browser.mjs
       - name: Lighthouse mobile in both languages
         shell: bash
